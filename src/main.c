@@ -1,0 +1,129 @@
+#include "../include/tipos.h"
+#include "../include/utils.h"
+#include "../include/menus.h"
+
+#include <stdio.h>
+
+int main()
+{
+    // Menus
+    int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento;
+
+    do{
+        limpar_tela();
+        opc_menu_principal = menu_principal();
+
+        switch(opc_menu_principal){
+            case 1: do{
+                        limpar_tela();
+                        opc_menu_frota = menu_viaturas();
+
+                        switch(opc_menu_frota){
+                            case 1: break;
+
+                            case 2: do{
+                                        limpar_tela();
+                                        opc_submenu_frota = submenu_consulta_viaturas();
+
+                                        switch(opc_submenu_frota){
+                                            case 1: break;
+                                            case 2: break;
+                                            case 3: break;
+                                            case 4: break;
+                                            case 5: break;
+                                            case 0: break;
+                                            default: printf("Opção inválida!\n");
+                                                    getchar();
+                                                    break;
+                                        }
+                                    } while(opc_submenu_frota != 0);
+                                    break;
+
+                            case 3: break;
+                            case 4: break;
+                            case 0: break;
+                            default: printf("Opção inválida!\n");
+                                    getchar();
+                                    break;
+                        }
+                    } while(opc_menu_frota != 0);
+                    break;
+
+            case 2: do{
+                        limpar_tela();
+                        opc_menu_ocorrencia = menu_ocorrencias();
+
+                        switch(opc_menu_ocorrencia){
+                            case 1: break;
+
+                            case 2: do{
+                                        limpar_tela();
+                                        opc_submenu_ocorrencia = submenu_consulta_ocorrencias();
+
+                                        switch(opc_submenu_ocorrencia){
+                                            case 1: break;
+                                            case 2: break;
+                                            case 3: break;
+                                            case 4: break;
+                                            case 5: break;
+                                            case 6: break;
+                                            case 0: break;
+                                            default: printf("Opção inválida!\n");
+                                                    getchar();
+                                                    break;
+                                        }
+                                    } while(opc_submenu_ocorrencia != 0);
+                                    break;
+
+                            case 3: break;
+                            case 0: break;
+                            default: printf("Opção inválida!\n");
+                                    getchar();
+                                    break;
+                        }
+                    } while(opc_menu_ocorrencia != 0);
+                    break;
+
+            case 3: do{
+                        limpar_tela();
+                        opc_menu_atendimento = menu_atendimento();
+
+                        switch(opc_menu_atendimento){
+                            case 1: break;
+
+                            case 2: do{
+                                        limpar_tela();
+                                        opc_submenu_atendimento = submenu_consulta_atendimento();
+
+                                        switch(opc_submenu_atendimento){
+                                            case 1: break;
+                                            case 2: break;
+                                            case 3: break;
+                                            case 4: break;
+                                            case 0: break;
+                                            default: printf("Opção inválida!\n");
+                                            getchar();
+                                            break;
+                                        }
+                                    } while(opc_submenu_atendimento != 0);
+                                    break;
+
+                            case 3: break;
+                            case 0: break;
+                            default: printf("Opção inválida!\n");
+                                    getchar();
+                                    break;
+                        }
+                    } while(opc_menu_atendimento != 0);
+                    break;
+
+                    case 0: break;
+
+                    default: printf("Opção inválida!\n");
+                            getchar();
+                            break;
+        }
+    } while(opc_menu_principal != 0);
+
+    return 0;
+}
