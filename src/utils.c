@@ -20,3 +20,9 @@ void retirar_enter(char *str)
 {
     *(str+strlen(str)-1) = '\0'; //a função usa o strlen para determinar o tamanho da string e substituir a quebra de linha (\n) pelo \0 (por isso é usado o menos um)
 }
+
+void mostrar_mensagem(char *mensagem)
+{
+    printf("\n*** %s ***\n", mensagem);
+    getchar();
+}

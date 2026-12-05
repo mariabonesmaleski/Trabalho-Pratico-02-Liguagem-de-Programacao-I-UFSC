@@ -49,7 +49,6 @@
         getchar();
         
         strcpy(viatura.status, STATUS_ATIVO);
-        printf("Status.....................: %s\n", viatura.status);
 
         return viatura;
     }
@@ -75,11 +74,9 @@
         formatar_maiuscula(ocorrencia.nome_ocorrencia);
         retirar_enter(ocorrencia.nome_ocorrencia);
 
-        printf("Viatura vinculada..........: ");
         ocorrencia.cod_viatura_ocorrencia = 0; //ainda não possui viatura vinculada
 
         strcpy(ocorrencia.status_ocorrencia, STATUS_PENDENTE);
-        printf("Status.....................: %s\n", ocorrencia.status_ocorrencia);
         
         return ocorrencia;
     }

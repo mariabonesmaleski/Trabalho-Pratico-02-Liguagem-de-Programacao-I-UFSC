@@ -2,6 +2,7 @@
 #include "../include/utils.h"
 #include "../include/menus.h"
 #include "../include/listas.h"
+#include "../include/relatorios.h"
 
 #include <stdio.h>
 
@@ -16,6 +17,10 @@ int main()
 
     // Menus
     int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento;
+
+    //relatórios
+    string modelo, crime;
+
 
     do{
         limpar_tela();
@@ -36,9 +41,25 @@ int main()
                                         opc_submenu_frota = submenu_consulta_viaturas();
 
                                         switch(opc_submenu_frota){
-                                            case 1: break;
-                                            case 2: break;
-                                            case 3: break;
+                                            case 1: limpar_tela();
+                                                    listar_viaturas(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 2: limpar_tela();
+                                                    listar_viaturas_ativas(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 3: limpar_tela();
+                                                    printf("Digite o modelo que deseja buscar: ");
+                                                    fgets(modelo, T_STR, stdin);
+                                                    formatar_maiuscula(modelo);
+                                                    retirar_enter(modelo);
+                                                    listar_viaturas_modelo(lista_viaturas.primeiro, modelo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
                                             case 4: break;
                                             case 5: break;
                                             case 0: break;
@@ -73,10 +94,30 @@ int main()
                                         opc_submenu_ocorrencia = submenu_consulta_ocorrencias();
 
                                         switch(opc_submenu_ocorrencia){
-                                            case 1: break;
-                                            case 2: break;
-                                            case 3: break;
-                                            case 4: break;
+                                            case 1: limpar_tela();
+                                                    listar_ocorrencias(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 2: limpar_tela();
+                                                    listar_ocorrencias_atendidas(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 3: limpar_tela();
+                                                    listar_ocorrencias_pendentes(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 4: limpar_tela();
+                                                    printf("Digite o crime que deseja buscar: ");
+                                                    fgets(crime, T_STR, stdin);
+                                                    formatar_maiuscula(crime);
+                                                    retirar_enter(crime);
+                                                    listar_ocorrencias_crime(lista_ocorrencias.primeiro, crime);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
                                             case 5: break;
                                             case 6: break;
                                             case 0: break;
