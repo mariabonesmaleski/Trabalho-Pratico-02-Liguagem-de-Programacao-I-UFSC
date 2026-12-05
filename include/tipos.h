@@ -1,7 +1,7 @@
 #ifndef TIPOS_H
 #define TIPOS_H
 
-#include "confg.h"
+#define T_STR 200
 
 typedef unsigned int u_int;
 typedef char string[T_STR];
@@ -29,8 +29,8 @@ typedef struct ocorrencia{
     string tipo_ocorrencia; //assalto, latrocinio, roubo, furto, acidente de transito, assassinato, etc
     data_t data_ocorrencia;
     string nome_ocorrencia;
-    string status_ocorrencia; // atendida ou pendente
     u_int cod_viatura_ocorrencia;    
+    string status_ocorrencia; // atendida ou pendente
 } ocorrencia_t;
 
 // Criação de nós:
@@ -48,11 +48,13 @@ typedef struct no_ocorrencia{
 typedef struct controle_lista_viaturas{
     no_viatura_t *primeiro;
     no_viatura_t *ultimo;
+    int proximo_cod;
 } controle_lista_viaturas_t;
 
 typedef struct controle_lista_ocorrencias{
     no_ocorrencia_t *primeiro;
     no_ocorrencia_t *ultimo;
+    int proximo_cod;
 } controle_lista_ocorrencias_t;
 
 #endif

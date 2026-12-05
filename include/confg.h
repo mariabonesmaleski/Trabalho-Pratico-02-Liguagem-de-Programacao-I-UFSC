@@ -1,8 +1,12 @@
 #ifndef CONFG_H
 #define CONFG_H
 
-#define T_STR 200
-#define MAX_VIATURAS 300
-#define MAX_OCORRENCIAS 300
+#define MAX_VIATURAS        300
+#define MAX_OCORRENCIAS     300
+
+#define STATUS_ATIVO        "ATIVO"
+#define STATUS_BAIXADO      "BAIXADO"
+#define STATUS_ATENDIDO     "ATENDIDO"
+#define STATUS_PENDENTE     "PENDENTE"
 
 #endif

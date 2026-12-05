@@ -1,11 +1,19 @@
 #include "../include/tipos.h"
 #include "../include/utils.h"
 #include "../include/menus.h"
+#include "../include/listas.h"
 
 #include <stdio.h>
 
 int main()
-{
+{   
+    controle_lista_viaturas_t lista_viaturas;
+    controle_lista_ocorrencias_t lista_ocorrencias;
+
+    //inicializar as listas:
+    inicializar_lista_viaturas(&lista_viaturas);
+    inicializar_lista_ocorrencias(&lista_ocorrencias);
+
     // Menus
     int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento;
 
@@ -19,7 +27,9 @@ int main()
                         opc_menu_frota = menu_viaturas();
 
                         switch(opc_menu_frota){
-                            case 1: break;
+                            case 1: limpar_tela();
+                                    inserir_no_lista_viatura(&lista_viaturas, criar_novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
+                                    break;
 
                             case 2: do{
                                         limpar_tela();
@@ -54,7 +64,9 @@ int main()
                         opc_menu_ocorrencia = menu_ocorrencias();
 
                         switch(opc_menu_ocorrencia){
-                            case 1: break;
+                            case 1: limpar_tela();
+                                    inserir_no_lista_ocorrencia(&lista_ocorrencias, criar_novo_no_ocorrencia(criar_nova_ocorrencia(&lista_ocorrencias)));
+                                    break;
 
                             case 2: do{
                                         limpar_tela();
