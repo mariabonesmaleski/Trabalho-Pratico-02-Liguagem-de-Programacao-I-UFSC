@@ -55,14 +55,14 @@ void listar_viatura_codigo(no_viatura_t *lista, u_int codigo)
 }
 
 // Relatorios ocorrências
-void listar_ocorrencias(no_ocorrencia_t *lista)
+void listar_ocorrencias(no_ocorrencia_t *lista) // falta fazer a verificação
 {
     for(lista; lista != NULL; lista = lista->prox){
         mostrar_dados_ocorrencia(lista->ocorrencia);
     }
 }
 
-void listar_ocorrencias_atendidas(no_ocorrencia_t *lista)
+void listar_ocorrencias_atendidas(no_ocorrencia_t *lista) // falta fazer a verificação
 {
     for(lista; lista != NULL; lista = lista->prox){
         if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
@@ -71,7 +71,7 @@ void listar_ocorrencias_atendidas(no_ocorrencia_t *lista)
     }
 }
 
-void listar_ocorrencias_pendentes(no_ocorrencia_t *lista)
+void listar_ocorrencias_pendentes(no_ocorrencia_t *lista) // falta fazer a verificação
 {
     for(lista; lista != NULL; lista = lista->prox){
         if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_PENDENTE)== 0){
@@ -80,7 +80,7 @@ void listar_ocorrencias_pendentes(no_ocorrencia_t *lista)
     }
 }
 
-void listar_ocorrencias_crime(no_ocorrencia_t *lista, string crime)
+void listar_ocorrencias_crime(no_ocorrencia_t *lista, string crime) // falta fazer a verificação
 {
     for(lista; lista != NULL; lista = lista->prox){
         if(strcmp(lista->ocorrencia.tipo_ocorrencia, crime)== 0){

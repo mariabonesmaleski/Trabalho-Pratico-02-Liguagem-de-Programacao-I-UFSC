@@ -9,4 +9,7 @@
 #define STATUS_ATENDIDO     "ATENDIDO"
 #define STATUS_PENDENTE     "PENDENTE"
 
+#define ARQ_VIATURA         "./arquivos/viaturas.bin"
+#define ARQ_OCORRENCIA      "./arquivos/ocorrencias.bin"
+
 #endif

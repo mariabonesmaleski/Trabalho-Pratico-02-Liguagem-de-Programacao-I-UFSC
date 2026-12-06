@@ -3,6 +3,7 @@
 #include "../include/menus.h"
 #include "../include/listas.h"
 #include "../include/relatorios.h"
+#include "../include/arquivos.h"
 
 #include <stdio.h>
 
@@ -18,9 +19,13 @@ int main()
     // Menus
     int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento;
 
-    //relatórios
     string modelo, crime;
 
+    limpar_tela();
+    
+    // Ler dados dos arquivos binários (falta testar)
+    ler_dados_viatura(&lista_viaturas);
+    ler_dados_ocorrencia(&lista_ocorrencias);
 
     do{
         limpar_tela();
@@ -177,6 +182,10 @@ int main()
                             break;
         }
     } while(opc_menu_principal != 0);
+
+    // Salvar dados nos arquivos binários (falta testar)
+    salvar_dados_viatura(lista_viaturas.primeiro);
+    salvar_dados_ocorrencia(lista_ocorrencias.primeiro);
 
     return 0;
 }
