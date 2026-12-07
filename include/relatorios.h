@@ -2,10 +2,11 @@
 #define RELATORIOS_H
 
 #include "tipos.h"
+#include <stdio.h>
 
 // Mostrar dados
-void mostrar_dados_viatura(viatura_t viatura);
-void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia);
+void mostrar_dados_viatura(viatura_t viatura, FILE *fp);
+void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp);
 
 // Relatorios viaturas
 void listar_viaturas(no_viatura_t *lista);

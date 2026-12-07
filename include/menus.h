@@ -11,5 +11,8 @@ int menu_atendimento();
 int submenu_consulta_viaturas();
 int submenu_consulta_ocorrencias();
 int submenu_consulta_atendimento();
+int submenu_exportacao_viaturas();
+int submenu_exportacao_ocorrencias();
+int submenu_exportacao_atendimentos();
 
 #endif

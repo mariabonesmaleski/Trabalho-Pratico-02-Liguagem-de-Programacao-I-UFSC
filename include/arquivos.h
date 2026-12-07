@@ -11,5 +11,13 @@ void salvar_dados_ocorrencia(no_ocorrencia_t *ocorrencia);
 void ler_dados_viatura(controle_lista_viaturas_t *controle);
 void ler_dados_ocorrencia(controle_lista_ocorrencias_t *controle);
 
+// Exportar dados
+void exportar_dados_viatura_txt(no_viatura_t *viatura);
+void exportar_dados_viatura_csv(no_viatura_t *viatura);
+void exportar_dados_viatura_html(no_viatura_t *viatura);
+void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia);
+void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia);
+void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia);
+
 
 #endif

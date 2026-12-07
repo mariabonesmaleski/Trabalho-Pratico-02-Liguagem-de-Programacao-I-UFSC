@@ -30,6 +30,7 @@ void salvar_dados_ocorrencia(no_ocorrencia_t *ocorrencia)
 
     while(ocorrencia != NULL){
         fwrite(&ocorrencia->ocorrencia, sizeof(ocorrencia_t), 1, fp);
+        ocorrencia = ocorrencia->prox;
     }
 
     fclose(fp);
@@ -51,7 +52,7 @@ void ler_dados_viatura(controle_lista_viaturas_t *controle)
 
     while(!feof(fp)){
         fread(&nova_viatura, sizeof(viatura_t), 1, fp);
-            if(feof(fp)){
+            if(!feof(fp)){
                 novo_no_viatura = criar_novo_no_viatura(nova_viatura);
                 inserir_no_lista_viatura(controle, novo_no_viatura);
             }
@@ -81,3 +82,36 @@ void ler_dados_ocorrencia(controle_lista_ocorrencias_t *controle)
 
     fclose(fp);
 }
+
+// Exportar dados
+void exportar_dados_viatura_txt(no_viatura_t *viatura)
+{
+
+}
+
+void exportar_dados_viatura_csv(no_viatura_t *viatura)
+{
+
+}
+
+void exportar_dados_viatura_html(no_viatura_t *viatura)
+{
+
+}
+
+void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia)
+{
+
+}
+
+void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia)
+{
+
+}
+
+void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia)
+{
+
+}
+
+

@@ -48,13 +48,11 @@ typedef struct no_ocorrencia{
 typedef struct controle_lista_viaturas{
     no_viatura_t *primeiro;
     no_viatura_t *ultimo;
-    int proximo_cod;
 } controle_lista_viaturas_t;
 
 typedef struct controle_lista_ocorrencias{
     no_ocorrencia_t *primeiro;
     no_ocorrencia_t *ultimo;
-    int proximo_cod;
 } controle_lista_ocorrencias_t;
 
 #endif

@@ -17,9 +17,13 @@ int main()
     inicializar_lista_ocorrencias(&lista_ocorrencias);
 
     // Menus
-    int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento;
+    int opc_menu_principal, opc_menu_frota, opc_menu_ocorrencia, opc_menu_atendimento, 
+    opc_submenu_frota, opc_submenu_ocorrencia, opc_submenu_atendimento, opc_exportar_viaturas,
+    opc_exportar_ocorrencias, opc_exportar_atendimentos;
 
+    u_int codigo;
     string modelo, crime;
+
 
     limpar_tela();
     
@@ -66,7 +70,24 @@ int main()
                                                     break;
 
                                             case 4: break;
-                                            case 5: break;
+
+                                            case 5: do{
+                                                        limpar_tela();
+                                                        opc_exportar_viaturas = submenu_exportacao_viaturas();
+
+                                                        switch(opc_exportar_viaturas){
+                                                                case 1: break;
+                                                                case 2: break;
+                                                                case 3: break;
+                                                                case 0: break;
+                                                                default: printf("Opção inválida!\n");
+                                                                getchar();
+                                                                break;
+
+                                                        }
+                                                    } while(opc_exportar_viaturas != 0);
+                                                        break;
+
                                             case 0: break;
                                             default: printf("Opção inválida!\n");
                                                     getchar();
@@ -76,8 +97,17 @@ int main()
                                     break;
 
                             case 3: break;
-                            case 4: break;
+
+                            case 4: limpar_tela();
+                                    printf("Digite o código da viatura que deseja excluir: ");
+                                    scanf("%u", &codigo);
+                                    getchar();
+                                    excluir_item_viatura(&lista_viaturas, &lista_ocorrencias, codigo);
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    break;
+
                             case 0: break;
+
                             default: printf("Opção inválida!\n");
                                     getchar();
                                     break;
@@ -124,8 +154,25 @@ int main()
                                                     break;
 
                                             case 5: break;
-                                            case 6: break;
+
+                                            case 6: do{
+                                                        limpar_tela();
+                                                        opc_exportar_ocorrencias = submenu_exportacao_ocorrencias();
+
+                                                        switch(opc_exportar_ocorrencias){
+                                                                case 1: break;
+                                                                case 2: break;
+                                                                case 3: break;
+                                                                case 0: break;
+                                                                default: printf("Opção inválida!\n");
+                                                                getchar();
+                                                                break;
+                                                        }
+                                                    } while(opc_exportar_ocorrencias != 0);
+                                                    break;
+
                                             case 0: break;
+
                                             default: printf("Opção inválida!\n");
                                                     getchar();
                                                     break;
@@ -133,8 +180,16 @@ int main()
                                     } while(opc_submenu_ocorrencia != 0);
                                     break;
 
-                            case 3: break;
+                            case 3: limpar_tela();
+                                    printf("Digite o código da ocorrência que deseja excluir: ");
+                                    scanf("%u", &codigo);
+                                    getchar();
+                                    excluir_item_ocorrencia(&lista_ocorrencias, codigo);
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    break;
+
                             case 0: break;
+
                             default: printf("Opção inválida!\n");
                                     getchar();
                                     break;
@@ -157,8 +212,25 @@ int main()
                                             case 1: break;
                                             case 2: break;
                                             case 3: break;
-                                            case 4: break;
+
+                                            case 4: do{
+                                                        limpar_tela();
+                                                        opc_exportar_atendimentos = submenu_exportacao_atendimentos();
+
+                                                        switch(opc_exportar_atendimentos){
+                                                                case 1: break;
+                                                                case 2: break;
+                                                                case 3: break;
+                                                                case 0: break;
+                                                                default: printf("Opção inválida!\n");
+                                                                getchar();
+                                                                break;
+                                                        }
+                                                    } while(opc_exportar_atendimentos != 0);
+                                                    break;
+
                                             case 0: break;
+                                            
                                             default: printf("Opção inválida!\n");
                                             getchar();
                                             break;
