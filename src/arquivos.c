@@ -1,6 +1,7 @@
 #include "../include/arquivos.h"
 #include "../include/confg.h"
 #include "../include/listas.h"
+#include "../include/relatorios.h"
 #include <stdio.h>
 
 // Salvar dados
@@ -84,34 +85,185 @@ void ler_dados_ocorrencia(controle_lista_ocorrencias_t *controle)
 }
 
 // Exportar dados
-void exportar_dados_viatura_txt(no_viatura_t *viatura)
+void exportar_dados_viatura_txt(no_viatura_t *viatura, string nome_arq) //falta testar, pesquisar como salvar em uma pasta especifica mesmo solicitando o nome aao usuario, colocar mensagens de aviso
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    while(viatura != NULL){
+        mostrar_dados_viatura(viatura->viatura, fp);
+        viatura = viatura->prox;
+    }
+
+    fclose(fp);
 }
 
-void exportar_dados_viatura_csv(no_viatura_t *viatura)
+void exportar_dados_viatura_csv(no_viatura_t *viatura, string nome_arq) //falta testar
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    fprintf(fp, "Código; Tipo; Fabricante; Modelo; Ano de Fabricação; Valor; Status\n");
+
+    while(viatura != NULL){
+        fprintf(fp,"%u;", viatura->viatura.cod_viatura);
+        fprintf(fp,"%s;", viatura->viatura.tipo_viatura);
+        fprintf(fp,"%s;", viatura->viatura.fabricante);
+        fprintf(fp,"%s;", viatura->viatura.modelo);
+        fprintf(fp,"%u;", viatura->viatura.ano_fabricacao);
+        fprintf(fp,"%2.f;", viatura->viatura.valor_viatura);
+        fprintf(fp,"%s\n", viatura->viatura.status);
+        viatura = viatura->prox;
+    }
+
+    fclose(fp);
 }
 
-void exportar_dados_viatura_html(no_viatura_t *viatura)
+void exportar_dados_viatura_html(no_viatura_t *viatura, string nome_arq) //falta testar
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    fprintf(fp, "<html>\n");
+    fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+    fprintf(fp, "<body>\n");
+    fprintf(fp, "<table border=\"1\">\n");
+
+    fprintf(fp, "<thead>\n");
+    fprintf(fp, "<tr>");
+    fprintf(fp, "<th>Código</th>");
+    fprintf(fp, "<th>Tipo</th>");
+    fprintf(fp, "<th>Fabricante</th>");
+    fprintf(fp, "<th>Modelo</th>");
+    fprintf(fp, "<th>Ano de fabricação</th>");
+    fprintf(fp, "<th>Valor</th>");
+    fprintf(fp, "<th>Status</th>");
+    fprintf(fp, "</tr>\n");
+    fprintf(fp, "</thead>\n");
+
+    fprintf(fp, "<tbody>\n");
+
+    while(viatura != NULL){
+        fprintf(fp, "<tr>");
+
+        fprintf(fp, "<td>%u</td>", viatura->viatura.cod_viatura);
+        fprintf(fp, "<td>%s</td>", viatura->viatura.tipo_viatura);
+        fprintf(fp, "<td>%s</td>", viatura->viatura.fabricante);
+        fprintf(fp, "<td>%s</td>", viatura->viatura.modelo);
+        fprintf(fp, "<td>%u</td>", viatura->viatura.ano_fabricacao);
+        fprintf(fp, "<td>%.2f</td>", viatura->viatura.valor_viatura);
+        fprintf(fp, "<td>%s</td>", viatura->viatura.status);
+
+        fprintf(fp, "</tr>\n");
+
+        viatura = viatura->prox;
+    }
+
+    fprintf(fp, "</tbody>\n");
+    fprintf(fp, "</table>\n");
+    fprintf(fp, "</body>\n");
+    fprintf(fp, "</html>\n");
+
+    fclose(fp);
 }
 
-void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia)
+void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    while(ocorrencia != NULL){
+        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, fp);
+        ocorrencia = ocorrencia->prox;
+    }
+
+    fclose(fp);
 }
 
-void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia)
+void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    fprintf(fp, "Código; Tipo; Data Ocorrência; Nome; Viatura Vinculada; Status\n");
+
+    while(ocorrencia != NULL){
+        fprintf(fp, "%u;", ocorrencia->ocorrencia.cod_ocorrencia);
+        fprintf(fp, "%s;", ocorrencia->ocorrencia.tipo_ocorrencia);
+        fprintf(fp, "%u/%u/%u;", ocorrencia->ocorrencia.data_ocorrencia.dia, ocorrencia->ocorrencia.data_ocorrencia.mes, ocorrencia->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "%s;", ocorrencia->ocorrencia.nome_ocorrencia);
+        if(ocorrencia->ocorrencia.cod_viatura_ocorrencia == 0){
+            fprintf(fp, "AINDA NÃO HÁ VIATURA VINCULADA;");
+        }
+        else{
+            fprintf(fp, "%i;", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+        }
+        fprintf(fp, "%s\n", ocorrencia->ocorrencia.status_ocorrencia);
+
+        ocorrencia = ocorrencia->prox;
+    }
+    
+    fclose(fp);
 }
 
-void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia)
+void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
 {
+    FILE *fp = NULL;
 
+    fp = fopen(nome_arq, "w");
+
+    if(!fp) return;
+
+    fprintf(fp, "<html>\n");
+    fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+    fprintf(fp, "<body>\n");
+    fprintf(fp, "<table border=\"1\">\n");
+
+    fprintf(fp, "<thead>\n");
+    fprintf(fp, "<tr>");
+    fprintf(fp, "<th>Código</th>");
+    fprintf(fp, "<th>Tipo</th>");
+    fprintf(fp, "<th>Data Ocorrência</th>");
+    fprintf(fp, "<th>Viatura Vinculada</th>");
+    fprintf(fp, "<th>Status</th>");
+    fprintf(fp, "</tr>\n");
+    fprintf(fp, "</thead>\n");
+
+    fprintf(fp, "<tbody>\n");
+
+    while(ocorrencia != NULL){
+        fprintf(fp, "<tr>");
+
+        fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_ocorrencia);
+        fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.tipo_ocorrencia);
+        fprintf(fp, "<td>%u/%u/%u</td>", ocorrencia->ocorrencia.data_ocorrencia.dia, ocorrencia->ocorrencia.data_ocorrencia.mes, ocorrencia->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+        fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.status_ocorrencia);
+
+        fprintf(fp, "</tr>\n");
+    }
+
+    fprintf(fp, "</tbody>\n");
+    fprintf(fp, "</table>\n");
+    fprintf(fp, "</body>\n");
+    fprintf(fp, "</html>\n");
+
+    fclose(fp);
 }
 
 

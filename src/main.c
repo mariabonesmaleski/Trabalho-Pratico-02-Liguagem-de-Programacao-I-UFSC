@@ -22,7 +22,7 @@ int main()
     opc_exportar_ocorrencias, opc_exportar_atendimentos;
 
     u_int codigo;
-    string modelo, crime;
+    string modelo, crime, nome_arq;
 
 
     limpar_tela();
@@ -160,10 +160,29 @@ int main()
                                                         opc_exportar_ocorrencias = submenu_exportacao_ocorrencias();
 
                                                         switch(opc_exportar_ocorrencias){
-                                                                case 1: break;
-                                                                case 2: break;
-                                                                case 3: break;
+                                                                case 1: limpar_tela();
+                                                                        printf("Digite o nome do arquivo TXT: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_viatura_txt(lista_viaturas.primeiro, nome_arq);
+                                                                        break;
+
+                                                                case 2: limpar_tela();
+                                                                        printf("Digite o nome do arquivo CSV: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_viatura_csv(lista_viaturas.primeiro, nome_arq);
+                                                                        break;
+
+                                                                case 3: limpar_tela();
+                                                                        printf("Digite o nome do arquivo HTML: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_viatura_html(lista_viaturas.primeiro, nome_arq);
+                                                                        break;
+
                                                                 case 0: break;
+
                                                                 default: printf("Opção inválida!\n");
                                                                 getchar();
                                                                 break;
@@ -218,10 +237,29 @@ int main()
                                                         opc_exportar_atendimentos = submenu_exportacao_atendimentos();
 
                                                         switch(opc_exportar_atendimentos){
-                                                                case 1: break;
-                                                                case 2: break;
-                                                                case 3: break;
+                                                                case 1: limpar_tela();
+                                                                        printf("Digite o nome do arquivo TXT: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_ocorrencia_txt(lista_ocorrencias.primeiro, nome_arq);
+                                                                        break;
+
+                                                                case 2: limpar_tela();
+                                                                        printf("Digite o nome do arquivo CSV: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_ocorrencia_csv(lista_ocorrencias.primeiro, nome_arq);
+                                                                        break;
+
+                                                                case 3: limpar_tela();
+                                                                        printf("Digite o nome do arquivo HTML: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        exportar_dados_ocorrencia_html(lista_ocorrencias.primeiro, nome_arq);
+                                                                        break;
+
                                                                 case 0: break;
+
                                                                 default: printf("Opção inválida!\n");
                                                                 getchar();
                                                                 break;
