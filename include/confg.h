@@ -12,4 +12,6 @@
 #define ARQ_VIATURA         "./arquivos/viaturas.bin"
 #define ARQ_OCORRENCIA      "./arquivos/ocorrencias.bin"
 
+#define PASTA_RELATORIOS    "./relatorios/"
+
 #endif

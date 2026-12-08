@@ -91,7 +91,10 @@ void exportar_dados_viatura_txt(no_viatura_t *viatura, string nome_arq) //falta 
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    }
 
     while(viatura != NULL){
         mostrar_dados_viatura(viatura->viatura, fp);
@@ -99,6 +102,8 @@ void exportar_dados_viatura_txt(no_viatura_t *viatura, string nome_arq) //falta 
     }
 
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 void exportar_dados_viatura_csv(no_viatura_t *viatura, string nome_arq) //falta testar
@@ -107,7 +112,10 @@ void exportar_dados_viatura_csv(no_viatura_t *viatura, string nome_arq) //falta 
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    } 
 
     fprintf(fp, "Código; Tipo; Fabricante; Modelo; Ano de Fabricação; Valor; Status\n");
 
@@ -117,12 +125,14 @@ void exportar_dados_viatura_csv(no_viatura_t *viatura, string nome_arq) //falta 
         fprintf(fp,"%s;", viatura->viatura.fabricante);
         fprintf(fp,"%s;", viatura->viatura.modelo);
         fprintf(fp,"%u;", viatura->viatura.ano_fabricacao);
-        fprintf(fp,"%2.f;", viatura->viatura.valor_viatura);
+        fprintf(fp,"%.2f;", viatura->viatura.valor_viatura);
         fprintf(fp,"%s\n", viatura->viatura.status);
         viatura = viatura->prox;
     }
 
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 void exportar_dados_viatura_html(no_viatura_t *viatura, string nome_arq) //falta testar
@@ -131,7 +141,10 @@ void exportar_dados_viatura_html(no_viatura_t *viatura, string nome_arq) //falta
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    } 
 
     fprintf(fp, "<html>\n");
     fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
@@ -174,6 +187,8 @@ void exportar_dados_viatura_html(no_viatura_t *viatura, string nome_arq) //falta
     fprintf(fp, "</html>\n");
 
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
@@ -182,7 +197,10 @@ void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq)
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    } 
 
     while(ocorrencia != NULL){
         mostrar_dados_ocorrencia(ocorrencia->ocorrencia, fp);
@@ -190,6 +208,8 @@ void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq)
     }
 
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
@@ -198,7 +218,10 @@ void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq)
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    } 
 
     fprintf(fp, "Código; Tipo; Data Ocorrência; Nome; Viatura Vinculada; Status\n");
 
@@ -211,7 +234,7 @@ void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq)
             fprintf(fp, "AINDA NÃO HÁ VIATURA VINCULADA;");
         }
         else{
-            fprintf(fp, "%i;", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+            fprintf(fp, "%u;", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
         }
         fprintf(fp, "%s\n", ocorrencia->ocorrencia.status_ocorrencia);
 
@@ -219,6 +242,8 @@ void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq)
     }
     
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq) //falta testar
@@ -227,7 +252,10 @@ void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq
 
     fp = fopen(nome_arq, "w");
 
-    if(!fp) return;
+    if(!fp){
+        printf("\nERRO: não foi possível exportar o arquivo!\n");
+        return;
+    } 
 
     fprintf(fp, "<html>\n");
     fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
@@ -252,10 +280,17 @@ void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq
         fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_ocorrencia);
         fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.tipo_ocorrencia);
         fprintf(fp, "<td>%u/%u/%u</td>", ocorrencia->ocorrencia.data_ocorrencia.dia, ocorrencia->ocorrencia.data_ocorrencia.mes, ocorrencia->ocorrencia.data_ocorrencia.ano);
-        fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+        if(ocorrencia->ocorrencia.cod_viatura_ocorrencia == 0){
+            fprintf(fp, "<td>AINDA NÃO HÁ VIATURA VINCULADA</td>");
+        }
+        else{
+            fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+        }
         fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.status_ocorrencia);
 
         fprintf(fp, "</tr>\n");
+
+        ocorrencia = ocorrencia->prox;
     }
 
     fprintf(fp, "</tbody>\n");
@@ -264,6 +299,8 @@ void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq
     fprintf(fp, "</html>\n");
 
     fclose(fp);
+
+    printf("\nArquivo exportado com sucesso!\n");
 }
 
 

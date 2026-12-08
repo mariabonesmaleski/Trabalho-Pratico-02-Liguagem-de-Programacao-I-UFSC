@@ -89,6 +89,8 @@ no_viatura_t *criar_novo_no_viatura(viatura_t viatura)
 
     novo_no = malloc(sizeof(no_viatura_t));
 
+    if(!novo_no) return NULL;
+
     novo_no->viatura = viatura;
     novo_no->prox = NULL;
 
@@ -101,6 +103,8 @@ no_ocorrencia_t *criar_novo_no_ocorrencia(ocorrencia_t ocorrencia)
 
     novo_no = malloc(sizeof(no_ocorrencia_t));
 
+    if(!novo_no) return NULL;
+
     novo_no->ocorrencia = ocorrencia;
     novo_no->prox = NULL;
 
@@ -110,6 +114,11 @@ no_ocorrencia_t *criar_novo_no_ocorrencia(ocorrencia_t ocorrencia)
 // Inserir nó na lista
 void inserir_no_lista_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no_viatura)
 {
+    if(no_viatura == NULL){
+        printf("\nErro: não foi possível alocar a viatura na lista!\n");
+        return;
+    }
+
     if(!controle->primeiro && !controle->ultimo){ //se a lista estiver vazia, tanto o primeiro quanto o ultimo recebem o nó
         controle->primeiro = controle->ultimo = no_viatura;
     }
@@ -121,6 +130,11 @@ void inserir_no_lista_viatura(controle_lista_viaturas_t *controle, no_viatura_t 
 
 void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocorrencia_t *no_ocorrencia)
 {
+    if(no_ocorrencia == NULL){
+        printf("\nErro: não foi possível alocar a ocorrência na lista!\n");
+        return;
+    }
+
     if(!controle->primeiro && !controle->ultimo){
         controle->primeiro = controle->ultimo = no_ocorrencia;
     }
@@ -128,40 +142,6 @@ void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocor
         controle->ultimo->prox = no_ocorrencia;
         controle->ultimo = no_ocorrencia;
     }
-}
-
-int encontrar_maior_cod_viaturas(controle_lista_viaturas_t *controle)
-{
-    int maior = 0;
-    no_viatura_t *aux = NULL;
-
-    aux = controle->primeiro;
-
-    while(aux != NULL){
-        if(aux->viatura.cod_viatura > maior){
-            maior = aux->viatura.cod_viatura;
-        }
-        aux = aux->prox;
-    }
-
-    return maior;
-}
-
-int encontrar_maior_cod_ocorrencias(controle_lista_ocorrencias_t *controle)
-{
-    int maior = 0;
-    no_ocorrencia_t *aux = NULL;
-
-    aux = controle->primeiro;
-
-    while(aux != NULL){
-        if(aux->ocorrencia.cod_ocorrencia > maior){
-            maior = aux->ocorrencia.cod_ocorrencia;
-        }
-        aux = aux->prox;
-    }
-
-    return maior;
 }
 
 // Excluir item da lista
@@ -252,6 +232,73 @@ void excluir_item_ocorrencia(controle_lista_ocorrencias_t *controle, u_int codig
     else{
         printf("Exclusão cancelada!\n");
     }
+}
+
+// Alterar status na lista
+void alterar_status_viatura(controle_lista_viaturas_t *lista, u_int codigo)
+{
+    string confirmar;
+    no_viatura_t *viatura = NULL;
+
+    viatura = lista->primeiro;
+
+    for(viatura; viatura != NULL; viatura = viatura->prox){
+        if(viatura->viatura.cod_viatura == codigo){
+            if(strcmp(viatura->viatura.status, STATUS_ATIVO)== 0){
+                printf("\nDeseja realmente alterar o status da viatura #%u para baixado(sim/não)? ", codigo);
+                fgets(confirmar, T_STR, stdin);
+                formatar_maiuscula(confirmar);
+                retirar_enter(confirmar);
+
+                if(strcmp(confirmar, "SIM")== 0){
+                    strcpy(viatura->viatura.status, STATUS_BAIXADO);
+                    printf("\nStatus da viatura #%u alterado com sucesso!\n", codigo);
+                    salvar_dados_viatura(lista->primeiro);
+                }
+            }
+            else{
+                printf("\nA viatura #%u já está baixada!\n", codigo);
+            }
+            return;
+        }
+    }
+
+    printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", codigo);
+}
+
+// auxiliares
+int encontrar_maior_cod_viaturas(controle_lista_viaturas_t *controle)
+{
+    int maior = 0;
+    no_viatura_t *aux = NULL;
+
+    aux = controle->primeiro;
+
+    while(aux != NULL){
+        if(aux->viatura.cod_viatura > maior){
+            maior = aux->viatura.cod_viatura;
+        }
+        aux = aux->prox;
+    }
+
+    return maior;
+}
+
+int encontrar_maior_cod_ocorrencias(controle_lista_ocorrencias_t *controle)
+{
+    int maior = 0;
+    no_ocorrencia_t *aux = NULL;
+
+    aux = controle->primeiro;
+
+    while(aux != NULL){
+        if(aux->ocorrencia.cod_ocorrencia > maior){
+            maior = aux->ocorrencia.cod_ocorrencia;
+        }
+        aux = aux->prox;
+    }
+
+    return maior;
 }
 
 int verificar_viatura_vinculada(controle_lista_ocorrencias_t *lista_ocorrencias, u_int codigo)

@@ -4,8 +4,10 @@
 #include "../include/listas.h"
 #include "../include/relatorios.h"
 #include "../include/arquivos.h"
+#include "../include/confg.h"
 
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {   
@@ -22,7 +24,7 @@ int main()
     opc_exportar_ocorrencias, opc_exportar_atendimentos;
 
     u_int codigo;
-    string modelo, crime, nome_arq;
+    string modelo, crime, nome_arq, destino_arq;
 
 
     limpar_tela();
@@ -69,26 +71,60 @@ int main()
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     break;
 
-                                            case 4: break;
+                                            case 4: limpar_tela();
+                                                    printf("Digite o código da viatura que deseja buscar: ");
+                                                    scanf("%u", &codigo);
+                                                    getchar();
+                                                    listar_viatura_codigo_recursiva(lista_viaturas.primeiro, codigo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
 
                                             case 5: do{
                                                         limpar_tela();
                                                         opc_exportar_viaturas = submenu_exportacao_viaturas();
 
                                                         switch(opc_exportar_viaturas){
-                                                                case 1: break;
-                                                                case 2: break;
-                                                                case 3: break;
+                                                                case 1: limpar_tela();
+                                                                        printf("Digite o nome do arquivo TXT: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_viatura_txt(lista_viaturas.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                                        break;
+
+                                                                case 2: limpar_tela();
+                                                                        printf("Digite o nome do arquivo CSV: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_viatura_csv(lista_viaturas.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                                        break;
+
+                                                                case 3: limpar_tela();
+                                                                        printf("Digite o nome do arquivo HTML: ");
+                                                                        fgets(nome_arq, T_STR, stdin);
+                                                                        retirar_enter(nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_viatura_html(lista_viaturas.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                                        break;
+
                                                                 case 0: break;
+
                                                                 default: printf("Opção inválida!\n");
                                                                 getchar();
                                                                 break;
-
                                                         }
                                                     } while(opc_exportar_viaturas != 0);
-                                                        break;
+                                                    break;
 
                                             case 0: break;
+
                                             default: printf("Opção inválida!\n");
                                                     getchar();
                                                     break;
@@ -96,7 +132,13 @@ int main()
                                     } while(opc_submenu_frota != 0);
                                     break;
 
-                            case 3: break;
+                            case 3: limpar_tela();
+                                    printf("Digite o código da viatura que deseja baixar: ");
+                                    scanf("%u", &codigo);
+                                    getchar();
+                                    alterar_status_viatura(&lista_viaturas, codigo);
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    break;
 
                             case 4: limpar_tela();
                                     printf("Digite o código da viatura que deseja excluir: ");
@@ -153,7 +195,13 @@ int main()
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     break;
 
-                                            case 5: break;
+                                            case 5: limpar_tela();
+                                                    printf("Digite o código da ocorrência que deseja buscar: ");
+                                                    scanf("%u", &codigo);
+                                                    getchar();
+                                                    listar_ocorrencia_codigo_recursiva(lista_ocorrencias.primeiro, codigo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
 
                                             case 6: do{
                                                         limpar_tela();
@@ -164,21 +212,30 @@ int main()
                                                                         printf("Digite o nome do arquivo TXT: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_viatura_txt(lista_viaturas.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_ocorrencia_txt(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 2: limpar_tela();
                                                                         printf("Digite o nome do arquivo CSV: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_viatura_csv(lista_viaturas.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_ocorrencia_csv(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 3: limpar_tela();
                                                                         printf("Digite o nome do arquivo HTML: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_viatura_html(lista_viaturas.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_ocorrencia_html(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 0: break;
