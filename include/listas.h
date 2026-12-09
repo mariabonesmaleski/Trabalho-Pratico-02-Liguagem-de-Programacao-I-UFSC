@@ -24,6 +24,7 @@ void excluir_item_ocorrencia(controle_lista_ocorrencias_t *controle, u_int codig
 
 // Alterar status na lista
 void alterar_status_viatura(controle_lista_viaturas_t *lista, u_int codigo);
+void realizar_atendimento(controle_lista_ocorrencias_t *lista_ocorrencias, controle_lista_viaturas_t *lista_viaturas, u_int codigo);
 
 //auxiliares
 int encontrar_maior_cod_viaturas(controle_lista_viaturas_t *controle);

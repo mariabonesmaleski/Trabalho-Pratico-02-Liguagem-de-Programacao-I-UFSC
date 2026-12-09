@@ -40,7 +40,7 @@ void listar_viaturas(no_viatura_t *lista)
     }
 
     if(controle == 0){
-        printf("Não existem viaturas cadastradas no momento.\n");
+        printf("\nERRO: Não existem viaturas cadastradas no momento.\n");
     }
 }
 
@@ -56,7 +56,7 @@ void listar_viaturas_ativas(no_viatura_t *lista)
     }
 
     if(controle == 0){
-        printf("Não existem viaturas ativas no momento.\n");
+        printf("\nERRO: Não existem viaturas ativas no momento.\n");
     }
 }
 void listar_viaturas_modelo(no_viatura_t *lista, string modelo) 
@@ -71,19 +71,15 @@ void listar_viaturas_modelo(no_viatura_t *lista, string modelo)
     }
 
     if(controle == 0){
-        printf("Não existem viaturas de modelo %s cadastradas.\n", modelo);
+        printf("\nERRO: Não existem viaturas de modelo %s cadastradas.\n", modelo);
     }
 }
 
 no_viatura_t *listar_viatura_codigo_recursiva(no_viatura_t *lista, u_int codigo)
 {
-    if(lista == NULL){
-        printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", codigo);
-        return NULL;
-    }
-    if(lista->viatura.cod_viatura == codigo){
-        return lista;
-    }
+    if(lista == NULL) return NULL;
+    
+    if(lista->viatura.cod_viatura == codigo) return lista;
 
     return listar_viatura_codigo_recursiva(lista->prox, codigo);
 }
@@ -99,7 +95,7 @@ void listar_ocorrencias(no_ocorrencia_t *lista)
     }
 
     if(controle == 0){
-        printf("Não existem ocorrências cadastradas no momento.\n");
+        printf("\nERRO: Não existem ocorrências cadastradas no momento.\n");
     }
 }
 
@@ -115,7 +111,7 @@ void listar_ocorrencias_atendidas(no_ocorrencia_t *lista)
     }
 
     if(controle == 0){
-        printf("Não existem ocorrências atendidas no momento.\n");
+        printf("\nERRO: Não existem ocorrências atendidas no momento.\n");
     }
 }
 
@@ -130,7 +126,7 @@ void listar_ocorrencias_pendentes(no_ocorrencia_t *lista)
     }
 
     if(controle == 0){
-        printf("Não existem ocorrências pendentes no momento.\n");
+        printf("\nERRO: Não existem ocorrências pendentes no momento.\n");
     }
 }
 
@@ -146,20 +142,50 @@ void listar_ocorrencias_crime(no_ocorrencia_t *lista, string crime)
     }
 
     if(controle == 0){
-        printf("Não existem ocorrências do crime %s cadastradas.\n", crime);
+        printf("\nERRO: Não existem ocorrências do crime %s cadastradas.\n", crime);
     }
 }
 
 no_ocorrencia_t *listar_ocorrencia_codigo_recursiva(no_ocorrencia_t *lista, u_int codigo)
 {
-    if(lista == NULL){
-        printf("\nERRO: não foi possível localizar a ocorrência de código #%u no sistema.\n", codigo);
-        return NULL;
-    }
-    if(lista->ocorrencia.cod_ocorrencia == codigo){
-        return lista;
-    }
+    if(lista == NULL) return NULL;
+    
+    if(lista->ocorrencia.cod_ocorrencia == codigo) return lista;
 
     return listar_ocorrencia_codigo_recursiva(lista->prox, codigo);
 }
 
+// Relatorios atendimento
+void listar_ocorrencias_atendidas_viatura(no_ocorrencia_t *lista, u_int codigo) //fazer uma variavel de controle depois para a verificação
+{
+    for(lista; lista != NULL; lista = lista->prox){
+        if(lista->ocorrencia.cod_viatura_ocorrencia == codigo){
+            if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
+                mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+            }
+            else{
+                printf("\nATENÇÃO: As ocorrências vinculadas a viatura #%u ainda estão pendentes!\n", codigo);
+            }     
+        }
+        else{
+            printf("\nERRO: não foi possível localizar nunhuma ocorrência vinculada a viatura #%u no sistema.\n", codigo);
+        }
+    }
+}
+
+void listar_ocorrencias_atendidas_crime(no_ocorrencia_t *lista, string crime)
+{
+    for(lista; lista != NULL; lista = lista->prox){
+        if(strcmp(lista->ocorrencia.tipo_ocorrencia, crime)== 0){
+            if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
+                mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+            }
+            else{
+                printf("\nATENÇÃO: As ocorrências registradas com o crime %s ainda estão pendentes!\n", crime);
+            }
+        }
+        else{
+            printf("\nERRO: Não existem ocorrências do crime %s cadastradas.\n", crime);
+        }
+    }
+}

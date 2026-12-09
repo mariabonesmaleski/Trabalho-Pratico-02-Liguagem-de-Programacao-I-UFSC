@@ -26,6 +26,9 @@ int main()
     u_int codigo;
     string modelo, crime, nome_arq, destino_arq;
 
+    no_viatura_t *viatura = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+
 
     limpar_tela();
     
@@ -75,7 +78,13 @@ int main()
                                                     printf("Digite o código da viatura que deseja buscar: ");
                                                     scanf("%u", &codigo);
                                                     getchar();
-                                                    listar_viatura_codigo_recursiva(lista_viaturas.primeiro, codigo);
+                                                    viatura = listar_viatura_codigo_recursiva(lista_viaturas.primeiro, codigo);
+                                                    if(viatura != NULL){
+                                                        mostrar_dados_viatura(viatura->viatura, stdout);
+                                                    }
+                                                    else{
+                                                        printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", codigo);
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     break;
 
@@ -116,7 +125,7 @@ int main()
 
                                                                 case 0: break;
 
-                                                                default: printf("Opção inválida!\n");
+                                                                default: printf("\nERRO: Opção inválida!\n");
                                                                 getchar();
                                                                 break;
                                                         }
@@ -125,7 +134,7 @@ int main()
 
                                             case 0: break;
 
-                                            default: printf("Opção inválida!\n");
+                                            default: printf("\nERRO: Opção inválida!\n");
                                                     getchar();
                                                     break;
                                         }
@@ -150,7 +159,7 @@ int main()
 
                             case 0: break;
 
-                            default: printf("Opção inválida!\n");
+                            default: printf("\nERRO: Opção inválida!\n");
                                     getchar();
                                     break;
                         }
@@ -199,7 +208,13 @@ int main()
                                                     printf("Digite o código da ocorrência que deseja buscar: ");
                                                     scanf("%u", &codigo);
                                                     getchar();
-                                                    listar_ocorrencia_codigo_recursiva(lista_ocorrencias.primeiro, codigo);
+                                                    ocorrencia = listar_ocorrencia_codigo_recursiva(lista_ocorrencias.primeiro, codigo);
+                                                    if(ocorrencia != NULL){
+                                                        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, stdout);
+                                                    }
+                                                    else{
+                                                        printf("\nERRO: não foi possível localizar a ocorrência de código #%u no sistema.\n", codigo);
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     break;
 
@@ -240,7 +255,7 @@ int main()
 
                                                                 case 0: break;
 
-                                                                default: printf("Opção inválida!\n");
+                                                                default: printf("\nERRO: Opção inválida!\n");
                                                                 getchar();
                                                                 break;
                                                         }
@@ -249,7 +264,7 @@ int main()
 
                                             case 0: break;
 
-                                            default: printf("Opção inválida!\n");
+                                            default: printf("\nERRO: Opção inválida!\n");
                                                     getchar();
                                                     break;
                                         }
@@ -266,7 +281,7 @@ int main()
 
                             case 0: break;
 
-                            default: printf("Opção inválida!\n");
+                            default: printf("\nERRO: Opção inválida!\n");
                                     getchar();
                                     break;
                         }
@@ -278,15 +293,36 @@ int main()
                         opc_menu_atendimento = menu_atendimento();
 
                         switch(opc_menu_atendimento){
-                            case 1: break;
+                            case 1: limpar_tela();
+                                    printf("Digite o código da ocorrência para iniciar o atendimento: ");
+                                    scanf("%u", &codigo);
+                                    getchar();
+                                    realizar_atendimento(&lista_ocorrencias, &lista_viaturas, codigo);
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    break;
 
                             case 2: do{
                                         limpar_tela();
                                         opc_submenu_atendimento = submenu_consulta_atendimento();
 
                                         switch(opc_submenu_atendimento){
-                                            case 1: break;
-                                            case 2: break;
+                                            case 1: limpar_tela();
+                                                    printf("Digite a viatura que deseja buscar: ");
+                                                    scanf("%u", &codigo);
+                                                    getchar();
+                                                    listar_ocorrencias_atendidas_viatura(lista_ocorrencias.primeiro, codigo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+
+                                            case 2: limpar_tela();
+                                                    printf("Digite o crime que deseja buscar: ");
+                                                    fgets(crime, T_STR, stdin);
+                                                    formatar_maiuscula(crime);
+                                                    retirar_enter(crime);
+                                                    listar_ocorrencias_atendidas_crime(lista_ocorrencias.primeiro, crime);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
+                                                    
                                             case 3: break;
 
                                             case 4: do{
@@ -317,7 +353,7 @@ int main()
 
                                                                 case 0: break;
 
-                                                                default: printf("Opção inválida!\n");
+                                                                default: printf("\nERRO: Opção inválida!\n");
                                                                 getchar();
                                                                 break;
                                                         }
@@ -326,7 +362,7 @@ int main()
 
                                             case 0: break;
                                             
-                                            default: printf("Opção inválida!\n");
+                                            default: printf("\nERRO: Opção inválida!\n");
                                             getchar();
                                             break;
                                         }
@@ -335,7 +371,7 @@ int main()
 
                             case 3: break;
                             case 0: break;
-                            default: printf("Opção inválida!\n");
+                            default: printf("\nERRO: Opção inválida!\n");
                                     getchar();
                                     break;
                         }
@@ -344,7 +380,7 @@ int main()
 
                     case 0: break;
 
-                    default: printf("Opção inválida!\n");
+                    default: printf("\nERRO: Opção inválida!\n");
                             getchar();
                             break;
         }

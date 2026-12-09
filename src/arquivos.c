@@ -97,7 +97,13 @@ void exportar_dados_viatura_txt(no_viatura_t *viatura, string nome_arq) //falta 
     }
 
     while(viatura != NULL){
-        mostrar_dados_viatura(viatura->viatura, fp);
+        fprintf(fp, "Código.....................: %u\n", viatura->viatura.cod_viatura);
+        fprintf(fp, "Tipo.......................: %s\n", viatura->viatura.tipo_viatura);
+        fprintf(fp, "Fabricante.................: %s\n", viatura->viatura.fabricante);
+        fprintf(fp, "Modelo.....................: %s\n", viatura->viatura.modelo);
+        fprintf(fp, "Ano de fabricação..........: %u\n", viatura->viatura.ano_fabricacao);
+        fprintf(fp, "Valor......................: %.2f\n", viatura->viatura.valor_viatura);
+        fprintf(fp, "Status.....................: %s\n\n", viatura->viatura.status);
         viatura = viatura->prox;
     }
 
@@ -203,7 +209,17 @@ void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq)
     } 
 
     while(ocorrencia != NULL){
-        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, fp);
+        fprintf(fp, "Código.....................: %u\n", ocorrencia->ocorrencia.cod_ocorrencia);
+        fprintf(fp, "Crime......................: %s\n", ocorrencia->ocorrencia.tipo_ocorrencia);
+        fprintf(fp, "Data da ocorrência.........: %u/%u/%u\n", ocorrencia->ocorrencia.data_ocorrencia.dia, ocorrencia->ocorrencia.data_ocorrencia.mes, ocorrencia->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "Nome.......................: %s\n", ocorrencia->ocorrencia.nome_ocorrencia);
+        if(ocorrencia->ocorrencia.cod_viatura_ocorrencia == 0){
+            fprintf(fp, "Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA\n");
+        }
+        else{
+            fprintf(fp, "Viatura vinculada..........: %u\n", ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+        }
+        fprintf(fp, "Status.....................: %s\n\n", ocorrencia->ocorrencia.status_ocorrencia);
         ocorrencia = ocorrencia->prox;
     }
 
@@ -267,6 +283,7 @@ void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq
     fprintf(fp, "<th>Código</th>");
     fprintf(fp, "<th>Tipo</th>");
     fprintf(fp, "<th>Data Ocorrência</th>");
+    fprintf(fp, "<th>Nome</th>");
     fprintf(fp, "<th>Viatura Vinculada</th>");
     fprintf(fp, "<th>Status</th>");
     fprintf(fp, "</tr>\n");
@@ -280,6 +297,7 @@ void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq
         fprintf(fp, "<td>%u</td>", ocorrencia->ocorrencia.cod_ocorrencia);
         fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.tipo_ocorrencia);
         fprintf(fp, "<td>%u/%u/%u</td>", ocorrencia->ocorrencia.data_ocorrencia.dia, ocorrencia->ocorrencia.data_ocorrencia.mes, ocorrencia->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "<td>%s</td>", ocorrencia->ocorrencia.nome_ocorrencia);
         if(ocorrencia->ocorrencia.cod_viatura_ocorrencia == 0){
             fprintf(fp, "<td>AINDA NÃO HÁ VIATURA VINCULADA</td>");
         }

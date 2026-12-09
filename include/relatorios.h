@@ -21,4 +21,9 @@ void listar_ocorrencias_pendentes(no_ocorrencia_t *lista);
 void listar_ocorrencias_crime(no_ocorrencia_t *lista, string crime);
 no_ocorrencia_t *listar_ocorrencia_codigo_recursiva(no_ocorrencia_t *lista, u_int codigo);
 
+// Relatorios atendimento
+void listar_ocorrencias_atendidas_viatura(no_ocorrencia_t *lista, u_int codigo);
+void listar_ocorrencias_atendidas_crime(no_ocorrencia_t *lista, string crime);
+
+
 #endif

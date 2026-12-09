@@ -2,6 +2,7 @@
 #include "../include/confg.h"
 #include "../include/utils.h"
 #include "../include/arquivos.h"
+#include "../include/relatorios.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -158,16 +159,16 @@ void excluir_item_viatura(controle_lista_viaturas_t *controle, controle_lista_oc
     }
 
     if(excluir == NULL){
-        printf("Viatura #%u não encontrada!\n", codigo);
+        printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", codigo);
         return;
     }
 
     if(verificar_viatura_vinculada(lista_ocorrencias, codigo) == 1){
-        printf("Não é possível excluir a viatura #%u, pois ela possui ocorrências vinculadas!\n", codigo);
+        printf("\nERRO: Não é possível excluir a viatura #%u, pois ela possui ocorrências vinculadas!\n", codigo);
         return;
     }
 
-    printf("Deseja realmente excluir viatura #%u (sim/não)? ", codigo);
+    printf("\nDeseja realmente excluir viatura #%u (sim/não)? ", codigo);
     fgets(confirmar, T_STR, stdin);
     formatar_maiuscula(confirmar);
     retirar_enter(confirmar);
@@ -185,10 +186,10 @@ void excluir_item_viatura(controle_lista_viaturas_t *controle, controle_lista_oc
         }
         free(excluir);
         salvar_dados_viatura(controle->primeiro);
-        printf("Exclusão realizada com sucesso!\n");
+        printf("\nExclusão realizada com sucesso!\n");
     }
     else{
-        printf("Exclusão cancelada!\n");
+        printf("\nExclusão cancelada!\n");
     }
 }
 
@@ -205,11 +206,11 @@ void excluir_item_ocorrencia(controle_lista_ocorrencias_t *controle, u_int codig
     }
 
     if(excluir == NULL){
-        printf("Ocorrência #%u não encontrada!\n", codigo);
+        printf("\nERRO: não foi possível localizar a ocorrência de código #%u no sistema.\n", codigo);
         return;
     }
 
-    printf("Deseja realmente excluir ocorrência #%u (sim/não)? ", codigo);
+    printf("\nDeseja realmente excluir ocorrência #%u (sim/não)? ", codigo);
     fgets(confirmar, T_STR, stdin);
     formatar_maiuscula(confirmar);
     retirar_enter(confirmar);
@@ -227,10 +228,10 @@ void excluir_item_ocorrencia(controle_lista_ocorrencias_t *controle, u_int codig
         }
         free(excluir);
         salvar_dados_ocorrencia(controle->primeiro);
-        printf("Exclusão realizada com sucesso!\n");
+        printf("\nExclusão realizada com sucesso!\n");
     }
     else{
-        printf("Exclusão cancelada!\n");
+        printf("\nExclusão cancelada!\n");
     }
 }
 
@@ -255,15 +256,103 @@ void alterar_status_viatura(controle_lista_viaturas_t *lista, u_int codigo)
                     printf("\nStatus da viatura #%u alterado com sucesso!\n", codigo);
                     salvar_dados_viatura(lista->primeiro);
                 }
+                else{
+                    printf("\nOperação cancelada!\n");
+                }
             }
             else{
-                printf("\nA viatura #%u já está baixada!\n", codigo);
+                printf("\nERRO: A viatura #%u já está baixada!\n", codigo);
             }
             return;
         }
     }
 
     printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", codigo);
+}
+
+void realizar_atendimento(controle_lista_ocorrencias_t *lista_ocorrencias, controle_lista_viaturas_t *lista_viaturas, u_int codigo)
+{
+    no_viatura_t *viatura = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+    u_int cod_viatura_vincular;
+    string confirmar;
+
+    ocorrencia = listar_ocorrencia_codigo_recursiva(lista_ocorrencias->primeiro, codigo);
+
+    if(ocorrencia != NULL){
+        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, stdout);
+
+        if(strcmp(ocorrencia->ocorrencia.status_ocorrencia, STATUS_PENDENTE)==0){
+            if(ocorrencia->ocorrencia.cod_viatura_ocorrencia != 0){
+                printf("\nATENÇÃO: A ocorrência #%u já está vinculada à viatura #%u!\n", codigo, ocorrencia->ocorrencia.cod_viatura_ocorrencia);
+                printf("Deseja finalizar o atendimento (sim/não)? ");
+                fgets(confirmar, T_STR,stdin);
+                formatar_maiuscula(confirmar);
+                retirar_enter(confirmar);
+
+                if(strcmp(confirmar, "SIM")== 0){
+                    strcpy(ocorrencia->ocorrencia.status_ocorrencia, STATUS_ATENDIDO);
+                    printf("\nEste atendimento foi finalizado com sucesso!\n");
+                    salvar_dados_ocorrencia(lista_ocorrencias->primeiro);
+                }
+                else{
+                    printf("\nStatus de atendimento mantido como PENDENTE!\n");
+                }
+            }
+            else{
+                printf("\nDigite o código da viatura que irá realizar o atendimento: ");
+                scanf("%u", &cod_viatura_vincular);
+                getchar();
+
+                viatura = listar_viatura_codigo_recursiva(lista_viaturas->primeiro, cod_viatura_vincular);
+
+                if(viatura != NULL){
+                        mostrar_dados_viatura(viatura->viatura, stdout);
+
+                        if(strcmp(viatura->viatura.status, STATUS_ATIVO)== 0){
+                            printf("\nTem certeza que deseja vincular a viatura #%u a ocorrência #%u (sim/não)? ", cod_viatura_vincular, codigo);
+                            fgets(confirmar, T_STR, stdin);
+                            formatar_maiuscula(confirmar);
+                            retirar_enter(confirmar);
+
+                            if(strcmp(confirmar, "SIM")== 0){
+                                ocorrencia->ocorrencia.cod_viatura_ocorrencia = viatura->viatura.cod_viatura;
+                                printf("\nViatura #%u vinculada a ocorrência #%u com sucesso!\n", cod_viatura_vincular, codigo);
+                                printf("\nDeseja mudar o status do atendimento para ATENDIDO (sim/não)? ");
+                                fgets(confirmar, T_STR, stdin);
+                                formatar_maiuscula(confirmar);
+                                retirar_enter(confirmar);
+
+                                if(strcmp(confirmar, "SIM")== 0){
+                                    strcpy(ocorrencia->ocorrencia.status_ocorrencia, STATUS_ATENDIDO);
+                                    printf("\nEste atendimento foi finalizado com sucesso!\n");
+                                    salvar_dados_ocorrencia(lista_ocorrencias->primeiro);
+                                }
+                                else{
+                                    printf("\nStatus de atendimento mantido como PENDENTE!\n");
+                                    salvar_dados_ocorrencia(lista_ocorrencias->primeiro);
+                                }
+                            }
+                            else{
+                                printf("\nOperação cancelada!\n");
+                            }
+                        }
+                        else{
+                            printf("\nERRO: Não é possível vincular uma viatura baixada a uma ocorrência!\n");
+                        }
+                }
+                else{
+                    printf("\nERRO: não foi possível localizar a viatura de código #%u no sistema.\n", cod_viatura_vincular);
+                }
+            }
+        }
+        else{
+            printf("\nERRO: O atendimento da ocorrência #%u já foi finalizado!\n", codigo);
+        }
+    }
+    else{
+        printf("\nERRO: não foi possível localizar a ocorrência de código #%u no sistema.\n", codigo);
+    }
 }
 
 // auxiliares
