@@ -70,7 +70,6 @@ int menu_atendimento()
     printf("---------------------------------------------------------\n");
     printf("01. Atender ocorrência pendente.\n");
     printf("02. Consultas e relatórios.\n");
-    printf("03. Cancelar atendimento.\n");
     printf("00. Retornar ao menu principal.\n");
     printf("---------------------------------------------------------\n");
     printf("\033[1;32mSelecione a opção desejada::: \033[0m");
@@ -198,26 +197,6 @@ int submenu_exportacao_atendimentos()
     getchar();
 
     return opcao;
-}
-
-// Menus auxiliares
-int menu_cancelar_atendimento()
-{
-    int opcao;
-
-    printf("---------------------------------------------------------\n");
-    printf("MENU >>> ATENDIMENTO >>> CANCELAR ATENDIMENTO\n");
-    printf("---------------------------------------------------------\n");
-    printf("01. Alterar status para PENDENTE.\n");
-    printf("02. Trocar viatura vinculada.\n");
-    printf("03. Alterar status para PENDENTE e trocar viatura.\n");
-    printf("00. Retornar ao menu anterior.\n");
-    printf("---------------------------------------------------------\n");
-    printf("\033[1;32mSelecione a opção desejada::: \033[0m");
-    scanf("%i", &opcao);
-    getchar();
-
-    return opcao;   
 }
 
 

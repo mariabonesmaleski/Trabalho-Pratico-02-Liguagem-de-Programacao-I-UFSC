@@ -385,16 +385,9 @@ int main()
                                         }
                                     } while(opc_submenu_atendimento != 0);
                                     break;
-
-                            case 3: limpar_tela();
-                                    printf("Digite o código da ocorrência que deseja buscar: ");
-                                    scanf("%u", &codigo);
-                                    getchar();
-                                    cancelar_item_atendimento(&lista_ocorrencias, &lista_viaturas, codigo);
-                                    mostrar_mensagem("Pressione ENTER para continuar");
-                                    break;
-
+        
                             case 0: break;
+                            
                             default: printf("\nERRO: Opção inválida!\n");
                                     getchar();
                                     break;
