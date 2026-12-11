@@ -1,0 +1,28 @@
+Código.....................: 3
+Crime......................: ACIDENTE DE TRANSITO
+Data da ocorrência.........: 3/10/2026
+Nome.......................: GILMAR
+Viatura vinculada..........: 19
+Status.....................: ATENDIDO
+
+Código.....................: 17
+Crime......................: ASSALTO
+Data da ocorrência.........: 18/2/2026
+Nome.......................: IAGO
+Viatura vinculada..........: 17
+Status.....................: ATENDIDO
+
+Código.....................: 20
+Crime......................: ROUBO
+Data da ocorrência.........: 30/10/2026
+Nome.......................: MARIA
+Viatura vinculada..........: 15
+Status.....................: ATENDIDO
+
+Código.....................: 22
+Crime......................: ASSALTO
+Data da ocorrência.........: 14/6/2026
+Nome.......................: AMANDA
+Viatura vinculada..........: 2
+Status.....................: ATENDIDO
+

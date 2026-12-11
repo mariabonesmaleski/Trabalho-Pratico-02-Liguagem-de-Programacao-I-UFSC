@@ -15,4 +15,7 @@ int submenu_exportacao_viaturas();
 int submenu_exportacao_ocorrencias();
 int submenu_exportacao_atendimentos();
 
+// Menu auxiliares
+int menu_cancelar_atendimento();
+
 #endif

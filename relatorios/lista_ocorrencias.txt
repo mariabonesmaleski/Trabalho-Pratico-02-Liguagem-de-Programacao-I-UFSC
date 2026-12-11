@@ -1,0 +1,126 @@
+Código.....................: 2
+Crime......................: ASSALTO
+Data da ocorrência.........: 19/9/2026
+Nome.......................: VALENTINA
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 3
+Crime......................: ACIDENTE DE TRANSITO
+Data da ocorrência.........: 3/10/2026
+Nome.......................: GILMAR
+Viatura vinculada..........: 19
+Status.....................: ATENDIDO
+
+Código.....................: 4
+Crime......................: ROUBO
+Data da ocorrência.........: 13/3/2026
+Nome.......................: GISELE
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 5
+Crime......................: ASSASSINATO
+Data da ocorrência.........: 26/7/2026
+Nome.......................: AMANDA
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 6
+Crime......................: ACIDENTE DE TRANSITO
+Data da ocorrência.........: 29/6/2026
+Nome.......................: GUSTAVO
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 7
+Crime......................: DESACATO A AUTORIDADE
+Data da ocorrência.........: 2/2/2026
+Nome.......................: JOSE
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 8
+Crime......................: LATROCINIO
+Data da ocorrência.........: 18/1/2026
+Nome.......................: EMANUELLI
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 9
+Crime......................: FEMINICIDIO
+Data da ocorrência.........: 30/12/2026
+Nome.......................: LUCAS
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 11
+Crime......................: FEMINICIDIO
+Data da ocorrência.........: 12/5/2026
+Nome.......................: LETICIA
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 13
+Crime......................: ASSASSINATO
+Data da ocorrência.........: 7/7/2026
+Nome.......................: JOAO
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 15
+Crime......................: ASSALTO
+Data da ocorrência.........: 15/11/2026
+Nome.......................: ANA JULIA
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 16
+Crime......................: ACIDENTE DE TRANSITO
+Data da ocorrência.........: 31/1/2026
+Nome.......................: CARLOS
+Viatura vinculada..........: 15
+Status.....................: PENDENTE
+
+Código.....................: 17
+Crime......................: ASSALTO
+Data da ocorrência.........: 18/2/2026
+Nome.......................: IAGO
+Viatura vinculada..........: 17
+Status.....................: ATENDIDO
+
+Código.....................: 18
+Crime......................: PORTE ILEGAL DE ARMA DE FOGO
+Data da ocorrência.........: 3/6/2026
+Nome.......................: JOAQUINA
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 19
+Crime......................: ROUBO
+Data da ocorrência.........: 11/11/2026
+Nome.......................: BERNARDO
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 20
+Crime......................: ROUBO
+Data da ocorrência.........: 30/10/2026
+Nome.......................: MARIA
+Viatura vinculada..........: 15
+Status.....................: ATENDIDO
+
+Código.....................: 21
+Crime......................: ROUBO
+Data da ocorrência.........: 28/2/2026
+Nome.......................: ROBERTO
+Viatura vinculada..........: AINDA NÃO HÁ VIATURA VINCULADA
+Status.....................: PENDENTE
+
+Código.....................: 22
+Crime......................: ASSALTO
+Data da ocorrência.........: 14/6/2026
+Nome.......................: AMANDA
+Viatura vinculada..........: 2
+Status.....................: ATENDIDO
+

@@ -1,7 +1,9 @@
 #include "../include/relatorios.h"
 #include "../include/confg.h"
+#include "../include/utils.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
 {
@@ -156,36 +158,101 @@ no_ocorrencia_t *listar_ocorrencia_codigo_recursiva(no_ocorrencia_t *lista, u_in
 }
 
 // Relatorios atendimento
-void listar_ocorrencias_atendidas_viatura(no_ocorrencia_t *lista, u_int codigo) //fazer uma variavel de controle depois para a verificação
+void listar_ocorrencias_atendidas_viatura(no_ocorrencia_t *lista, u_int codigo) 
 {
+    int controle = 0;
+    int controle_pendentes = 0;
+
     for(lista; lista != NULL; lista = lista->prox){
         if(lista->ocorrencia.cod_viatura_ocorrencia == codigo){
+            controle = 1;
+
             if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
                 mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
             }
             else{
-                printf("\nATENÇÃO: As ocorrências vinculadas a viatura #%u ainda estão pendentes!\n", codigo);
+                controle_pendentes = 1;
             }     
         }
-        else{
-            printf("\nERRO: não foi possível localizar nunhuma ocorrência vinculada a viatura #%u no sistema.\n", codigo);
-        }
+    }
+
+    if(controle == 0){
+        printf("\nERRO: não foi possível localizar nunhuma ocorrência vinculada a viatura #%u no sistema.\n", codigo);
+    }
+
+    if(controle_pendentes == 1){
+        printf("\nATENÇÃO: A viatura #%u também possui ocorrências pendentes!\n\n", codigo);
     }
 }
 
 void listar_ocorrencias_atendidas_crime(no_ocorrencia_t *lista, string crime)
 {
+    int controle = 0;
+    int controle_pendentes = 0;
+
     for(lista; lista != NULL; lista = lista->prox){
         if(strcmp(lista->ocorrencia.tipo_ocorrencia, crime)== 0){
+            controle = 1;
+
             if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
                 mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
             }
             else{
-                printf("\nATENÇÃO: As ocorrências registradas com o crime %s ainda estão pendentes!\n", crime);
+               controle_pendentes = 1;
             }
         }
-        else{
-            printf("\nERRO: Não existem ocorrências do crime %s cadastradas.\n", crime);
+    }
+
+    if(controle == 0){
+        printf("\nERRO: Não existem ocorrências do crime %s cadastradas.\n", crime);
+    }
+
+    if(controle_pendentes == 1){
+         printf("\nATENÇÃO: Também existem ocorrências do crime #%s pendentes!\n", crime);
+    }
+}
+
+void listar_ocorrencias_atendidas_data(no_ocorrencia_t *lista, data_t data_inicial, data_t data_final)
+{
+    int validador_data_inicial, validador_data_final, validador_intervalo, data_menor, controle = 0;
+
+    validador_data_inicial = verificar_data_valida(data_inicial);
+    validador_data_final = verificar_data_valida(data_final);
+
+    if(validador_data_inicial == 0){
+        printf("\nERRO: A data inicial informada não é válida!\n");
+        return;
+    }
+
+    if(validador_data_final == 0){
+        printf("\nERRO: A data final informada não é válida!\n");
+        return;
+    }
+
+    validador_intervalo = verificar_data_menor(data_inicial, data_final);
+
+    if(validador_intervalo == 0){
+        printf("\nERRO: O intervalo informado não é valido!\n");
+        return;
+    }
+    
+    for(lista; lista != NULL; lista = lista->prox){
+        data_menor = verificar_data_menor(data_inicial, lista->ocorrencia.data_ocorrencia);
+
+        if(data_menor == 1){
+            data_menor = verificar_data_menor(lista->ocorrencia.data_ocorrencia, data_final);
+            
+            if(data_menor == 1){
+                if(strcmp(lista->ocorrencia.status_ocorrencia, STATUS_ATENDIDO)== 0){
+                    controle = 1;
+                    mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+                }
+            }
         }
     }
+
+    if(controle == 0){
+        printf("\nERRO: Não existem ocorrências atendidas para esse intervalo de data!!\n");
+    }
+
 }

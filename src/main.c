@@ -28,7 +28,7 @@ int main()
 
     no_viatura_t *viatura = NULL;
     no_ocorrencia_t *ocorrencia = NULL;
-
+    data_t data_inicial, data_final;
 
     limpar_tela();
     
@@ -323,7 +323,15 @@ int main()
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     break;
                                                     
-                                            case 3: break;
+                                            case 3: limpar_tela();
+                                                    printf("Digite a data incial do intervalo de busca: ");
+                                                    scanf("%u/%u/%u", &data_inicial.dia, &data_inicial.mes, &data_inicial.ano);
+                                                    printf("\nDigite a data final do intervalo de busca: ");
+                                                    scanf("%u/%u/%u", &data_final.dia, &data_final.mes, &data_final.ano);
+                                                    getchar();
+                                                    listar_ocorrencias_atendidas_data(lista_ocorrencias.primeiro, data_inicial, data_final);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    break;
 
                                             case 4: do{
                                                         limpar_tela();
@@ -334,21 +342,30 @@ int main()
                                                                         printf("Digite o nome do arquivo TXT: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_ocorrencia_txt(lista_ocorrencias.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_atendimentos_txt(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 2: limpar_tela();
                                                                         printf("Digite o nome do arquivo CSV: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_ocorrencia_csv(lista_ocorrencias.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_atendimentos_csv(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 3: limpar_tela();
                                                                         printf("Digite o nome do arquivo HTML: ");
                                                                         fgets(nome_arq, T_STR, stdin);
                                                                         retirar_enter(nome_arq);
-                                                                        exportar_dados_ocorrencia_html(lista_ocorrencias.primeiro, nome_arq);
+                                                                        strcpy(destino_arq, PASTA_RELATORIOS);
+                                                                        strcat(destino_arq, nome_arq);
+                                                                        exportar_dados_atendimentos_html(lista_ocorrencias.primeiro, destino_arq);
+                                                                        mostrar_mensagem("Pressione ENTER para continuar");
                                                                         break;
 
                                                                 case 0: break;
@@ -369,7 +386,14 @@ int main()
                                     } while(opc_submenu_atendimento != 0);
                                     break;
 
-                            case 3: break;
+                            case 3: limpar_tela();
+                                    printf("Digite o código da ocorrência que deseja buscar: ");
+                                    scanf("%u", &codigo);
+                                    getchar();
+                                    cancelar_item_atendimento(&lista_ocorrencias, &lista_viaturas, codigo);
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    break;
+
                             case 0: break;
                             default: printf("\nERRO: Opção inválida!\n");
                                     getchar();

@@ -18,6 +18,8 @@ void exportar_dados_viatura_html(no_viatura_t *viatura, string nome_arq);
 void exportar_dados_ocorrencia_txt(no_ocorrencia_t *ocorrencia, string nome_arq);
 void exportar_dados_ocorrencia_csv(no_ocorrencia_t *ocorrencia, string nome_arq);
 void exportar_dados_ocorrencia_html(no_ocorrencia_t *ocorrencia, string nome_arq);
-
+void exportar_dados_atendimentos_txt(no_ocorrencia_t *ocorrencia, string nome_arq);
+void exportar_dados_atendimentos_csv(no_ocorrencia_t *ocorrencia, string nome_arq);
+void exportar_dados_atendimentos_html(no_ocorrencia_t *ocorrencia, string nome_arq);
 
 #endif

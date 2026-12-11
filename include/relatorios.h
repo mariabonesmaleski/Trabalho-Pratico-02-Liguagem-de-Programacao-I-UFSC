@@ -3,6 +3,7 @@
 
 #include "tipos.h"
 #include <stdio.h>
+#include <string.h>
 
 // Mostrar dados
 void mostrar_dados_viatura(viatura_t viatura, FILE *fp);
@@ -24,6 +25,7 @@ no_ocorrencia_t *listar_ocorrencia_codigo_recursiva(no_ocorrencia_t *lista, u_in
 // Relatorios atendimento
 void listar_ocorrencias_atendidas_viatura(no_ocorrencia_t *lista, u_int codigo);
 void listar_ocorrencias_atendidas_crime(no_ocorrencia_t *lista, string crime);
+void listar_ocorrencias_atendidas_data(no_ocorrencia_t *lista, data_t data_inicial, data_t data_final);
 
 
 #endif
